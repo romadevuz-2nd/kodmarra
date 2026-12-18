@@ -119,7 +119,7 @@ export async function authApi(db, secureCookies) {
     req.user = current && await users.findOne({ id: current.userId }, { projection });
     next();
   });
-  mountAssessment(router, db);
+  await mountAssessment(router, db);
   router.get('/auth/me', (req, res) => res.json({ success: true, user: req.user }));
   router.patch('/auth/me', async (req, res) => {
     if (!req.user) return res.status(401).json({ success: false, error: 'Hisobingizga qayta kiring.' });

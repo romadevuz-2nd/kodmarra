@@ -53,3 +53,16 @@ test('Oltita dars ketma-ket yakunlanadi',()=>{
   }
   assert.throws(()=>step(state,start));
 });
+
+test('Salom dunyo va Salom, dunyo! bir xil salomlashuv hisoblanadi', () => {
+  const state = step(emptyState(), start);
+  for (const output of ['Salom dunyo', 'Salom, dunyo!', '  salom  dunyo  ']) {
+    const result = step(state, {...right, output});
+    assert.equal(result.code, true);
+    assert.equal(result.failures, 0);
+  }
+  for (const output of ['Salom', 'Salomdunyo', 'Salom dunyo boshqa']) {
+    assert.equal(step(state, {...right, output}).failures, 1);
+  }
+  assert.equal(step(state, {...right, output: 'Salom dunyo', error: true}).code, false);
+});

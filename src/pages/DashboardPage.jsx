@@ -3,6 +3,7 @@
    ================================================================ */
 
 import { useState, useEffect } from 'react';
+import {useLocation, useNavigationType} from 'react-router-dom';
 import {sequence} from '../data/course.js';
 import {useCourse} from '../hooks/useCourse.js';
 import { useAuth } from '../hooks/useAuth.js';
@@ -19,6 +20,10 @@ import './DashboardPage.css';
 
 export default function DashboardPage() {
   const { user } = useAuth();
+  const location = useLocation();
+  const navigation = useNavigationType();
+  const unlockedLesson = navigation === 'PUSH' && location.state?.userId === user?.id
+    ? location.state.unlockedLesson : null;
   const session = useCourse(user?.id);
   const { progress } = useProgress();
   const [lessons, setLessons] = useState([]);
@@ -88,6 +93,7 @@ export default function DashboardPage() {
               <LessonCard 
                 key={lesson.id} 
                 lesson={lesson} 
+                celebrate={!!session.data && unlockedLesson === lesson.id && sequence[completedCount] === lesson.id}
                 isCompleted={sequence.slice(0,completedCount).includes(lesson.id)}
                 isLocked={!session.data || lesson.status !== 'published' || (sequence.includes(lesson.id) ? sequence.indexOf(lesson.id)>completedCount : completedCount<sequence.length)}
               />

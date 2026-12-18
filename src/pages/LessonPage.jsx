@@ -18,6 +18,16 @@ export default function LessonPage(){
   const {user}=useAuth();
   return <Reader key={user.id+lessonId} lessonId={lessonId} user={user}/>;
 }
+const temporaryVideo = 'https://www.youtube-nocookie.com/embed/zJuDsji3IbE';
+const facts = {
+  'js-intro': 'console.log(2 + 3) konsolda 5 chiqaradi. Ifodani qo‘shtirnoq ichida yozsangiz, konsolda 2 + 3 matnini ko‘rasiz.',
+  variables: 'const bilan yaratilgan massivga yangi element qo‘sha olasiz. const o‘zgaruvchiga boshqa massivni qayta tayinlashni cheklaydi.',
+  conditions: 'JavaScript if ichidagi qiymatni rost yoki yolg‘on deb baholaydi. Masalan, 0 yolg‘on, lekin "0" matni rost deb olinadi.',
+  functions: 'Funksiyada return ishlashi bilan boshqaruv chaqirgan joyga qaytadi. O‘sha chaqiruvda return dan keyingi qatorlar bajarilmaydi.',
+  arrays: 'Uchta elementli massivning oxirgi indeksi 2. Oxirgi elementni indeksini hisoblamasdan massiv.at(-1) orqali ham olasiz.',
+  dom: 'document.createElement yangi element yaratadi. Uni ekranda ko‘rsatish uchun sahifadagi elementga append orqali qo‘shasiz.'
+};
+
 function Reader({lessonId,user}){
   const session=useCourse(user.id);
   const {completeLesson, recordQuizPass, completeTask}=useProgress();
@@ -38,7 +48,9 @@ function Reader({lessonId,user}){
   return <main className="lesson-page"><div className="container" style={{maxWidth:1000}}>
     <div className="lesson-top-nav">{back}<button className="btn btn-ghost" onClick={()=>setSaved(bookmarks.toggle(user.id,lessonId))}>{saved?'✓ Saqlangan':'Saqlash'}</button></div>
     <header className="lesson-header"><div className="lesson-kicker">{index>=0 && 'DARS '+String(index+1).padStart(2,'0')+' / 06 · '}{lesson.duration} daqiqa</div><h1 className="lesson-title">{lesson.title}</h1><p>{lesson.shortDescription}</p></header>
-    {lesson.videoUrl && <VideoPlaceholder videoUrl={lesson.videoUrl} thumbnail={lesson.videoThumbnail}/>}
+    {facts[lessonId] && <aside className="highlight-box info"><h2 className="hl-title">Qiziqarli fakt</h2><p>{facts[lessonId]}</p></aside>}
+    {(lesson.videoUrl || index >= 0) && <VideoPlaceholder videoUrl={lesson.videoUrl || temporaryVideo} thumbnail={lesson.videoThumbnail}/>}
+    {index >= 0 && !lesson.videoUrl && <p className="video-link"><a href="https://youtu.be/zJuDsji3IbE" target="_blank" rel="noreferrer">Videoni YouTube’da ochish ↗</a></p>}
     <div className="lesson-content-area">{lesson.content.map((block, idx) => {
               switch (block.type) {
                 case 'heading':

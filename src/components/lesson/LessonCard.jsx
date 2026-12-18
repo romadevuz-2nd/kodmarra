@@ -2,6 +2,7 @@
    KodMarra — LessonCard.jsx
    ================================================================ */
 
+import {useEffect, useRef} from 'react';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../utils/constants.js';
 import './LessonCard.css';
@@ -13,12 +14,19 @@ import './LessonCard.css';
  *   isLocked: boolean
  * }} props
  */
-export default function LessonCard({ lesson, isCompleted, isLocked }) {
+export default function LessonCard({ lesson, isCompleted, isLocked, celebrate = false }) {
+  const card = useRef(null);
+  useEffect(() => {
+    if (celebrate) card.current?.scrollIntoView({block: 'center', behavior: 'instant'});
+  }, [celebrate]);
   const orderStr = lesson.order < 10 ? `0${lesson.order}` : lesson.order;
 
   return (
-    <article className={`lesson-card ${isCompleted ? 'completed' : ''} ${isLocked ? 'locked' : ''}`}>
+    <article ref={card} className={`lesson-card ${celebrate ? "just-unlocked" : ""} ${isCompleted ? 'completed' : ''} ${isLocked ? 'locked' : ''}`}>
       <div className="lesson-num">{orderStr}</div>
+      {celebrate && <span className="unlock-notice" role="status">
+        <span className="lock-shape" aria-hidden="true" />Dars ochildi
+      </span>}
       <div className="lesson-body">
         <h3>{lesson.title}</h3>
         <p>{lesson.shortDescription}</p>

@@ -167,3 +167,10 @@
   margin-bottom: 2rem;
   font-size: 1.1rem;
 }
+
+.topics-grid .topic-card { min-width: 0; }
+.topic-card .snippet {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}

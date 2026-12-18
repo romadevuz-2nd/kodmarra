@@ -422,3 +422,6 @@ p  { color: var(--text); }
   animation: lineSlide 4s linear infinite;
   margin-bottom: 1rem;
 }
+
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }

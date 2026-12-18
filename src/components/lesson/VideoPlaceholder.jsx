@@ -12,6 +12,8 @@ export default function VideoPlaceholder({ videoUrl, thumbnail }) {
       <div className="video-container">
         <iframe
           src={videoUrl}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
           title="Video dars"
           frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
