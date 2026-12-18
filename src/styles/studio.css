@@ -1,0 +1,25 @@
+:root {
+  --bg:#101b1b; --bg-dark:#0b1515; --bg-card:#172728; --bg-card-hover:#203231;
+  --accent:#b9f28c; --accent-dim:#b9f28c17; --accent-glow:#b9f28c28; --border-accent:#b9f28c47;
+  --muted:#afbfba; --text:#eaf1eb; --border:#aec9bc29; --success:#93e1b4;
+}
+.hero-section {background:radial-gradient(ellipse at 79% 45%,#28473c,transparent 55%),var(--bg-dark);min-height:min(720px,85vh)}
+.hero-title,.lesson-title,.dashboard-welcome h1{letter-spacing:-.055em;line-height:1.07}
+.hero-title{font-size:clamp(2.7rem,6vw,5.5rem)}
+.hero-section .terminal-hero{background:#101b1b;border:1px solid #517462;box-shadow:10px 10px 0 #233a30,20px 20px 0 #20332c;border-radius:16px}
+.terminal-hero .terminal-body{padding:clamp(1rem,3vw,2.7rem);line-height:1.9}
+.hero-eyebrow,.lesson-kicker{font:600 .82rem var(--font-code);color:var(--accent);letter-spacing:.08em}
+.lesson-header,.checkpoint,.dashboard-welcome{background:linear-gradient(115deg,#203b33,#172728);border:1px solid var(--border);border-radius:20px;padding:clamp(1.2rem,3vw,2.5rem);margin-bottom:2rem}
+.lesson-header .lesson-title{margin:.75rem 0}.lesson-header p,.checkpoint p{color:var(--muted);line-height:1.65}
+.checkpoint{margin-top:2rem}.checkpoint h2,.checkpoint h3,.checkpoint legend{margin-bottom:.75rem}
+.checkpoint fieldset{border:0;margin:1.25rem 0;padding:0}.checkpoint h3{margin-top:1.5rem}
+.checkpoint .btn{margin-top:.75rem}.choices{display:flex;flex-wrap:wrap;gap:.6rem}
+.choices button{font:inherit;color:var(--text);border:1px solid #678076;background:#162724;padding:.75rem 1rem;border-radius:9px;cursor:pointer}
+.choices button:hover:enabled,.choices button:focus-visible{border-color:var(--accent);color:var(--accent)}
+button:disabled{cursor:default}.code-editor-actions{flex-wrap:wrap}.code-editor-header{gap:.6rem;flex-wrap:wrap}
+.code-textarea{min-width:0;width:100%;background:#112220}.code-output-panel{min-width:0;background:#0c1817}.output-empty{color:#a1b3a6}
+.lesson-card.locked{opacity:.8}.lesson-card:not(.locked){border-color:#65846c}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:680px){.hero-section{padding:3rem 1.25rem}.hero-inner{grid-template-columns:1fr;gap:2rem}.choices{display:grid}.checkpoint{padding:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
